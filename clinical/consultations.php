@@ -60,7 +60,7 @@
                     <td><?= cwEscape($visit['first_name'] . ' ' . $visit['last_name']) ?><span class="cw-subline">Patient #<?= (int) $visit['patient_id'] ?></span></td>
                     <td><?= cwEscape($visit['visit_type']) ?></td>
                     <td><?= cwDate($visit['check_in_at']) ?></td>
-                    <td><a class="cw-button cw-button-outline" href="/clinical/consultations.php?visit_id=<?= (int) $visit['visit_id'] ?>">Open Visit</a></td>
+                    <td><a class="cw-button cw-button-outline" href="/clinical/consultation.php?visit_id=<?= (int) $visit['visit_id'] ?>">Open Visit</a></td>
                 </tr><?php endforeach; ?>
                 </tbody>
             </table>

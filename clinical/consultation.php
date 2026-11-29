@@ -5,7 +5,7 @@
  * Uses InnoDB row locking and audit logs for every state-changing action.
  * Only the author can save or complete their own in-progress consultation.
  */
-require_once __DIR__ . '/../includes/clinical-auth.php';
+require_once __DIR__ . '/includes/clinical-auth.php';
 require_once __DIR__ . '/../config/dbconnect.php';
 header('Cache-Control: no-store, private');
 header('Pragma: no-cache');
