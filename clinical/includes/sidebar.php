@@ -33,8 +33,8 @@ function clinicalNavActive($pages = []) {
         </a>
 
       
-        <a href="/clinical/consultation.php"
-        class="sidebar-link <?= clinicalNavActive(['consultation.php']) ?>">
+        <a href="/clinical/consultations.php"
+        class="sidebar-link <?= clinicalNavActive(['consultations.php']) ?>">
             <span class="nav-icon">✎</span>
             <span class="nav-text">Consultations</span>
         </a>
