@@ -34,6 +34,7 @@
           <p>Search by name or internal Patient ID. Results require an active visit or a documented clinical-care relationship.</p>
         </div>
       </div>
+      
       <form method="get" action="/clinical/observations.php" class="ob-search">
         <div>
           <label for="ob-search-name">Patient name or ID</label>
@@ -44,6 +45,7 @@
           <a class="ob-btn ob-btn-outline" href="/clinical/observations.php">Clear</a>
         <?php endif; ?>
       </form>
+
       <p class="ob-muted" role="status"><?= $total ?> accessible patient<?= $total === 1 ? '' : 's' ?> found.</p>
       <div class="clinical-table-scroll">
         <table class="clinical-table ob-table">
