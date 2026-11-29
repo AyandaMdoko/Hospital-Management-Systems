@@ -1,5 +1,5 @@
 
-<?php include_once __DIR__ . '/databases/consultation-process.php'; ?>
+<?php include_once __DIR__ . '/databases/consultations-process.php'; ?>
 
 <main class="clinical-main cw-page">
     <div class="clinical-page-heading">
