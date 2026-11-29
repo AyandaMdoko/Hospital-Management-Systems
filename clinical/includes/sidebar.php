@@ -32,13 +32,13 @@ function clinicalNavActive($pages = []) {
             <span class="nav-text">Patient Medical Records</span>
         </a>
 
-        <span class="sidebar-link disabled">
+      
+        <a href="/clinical/consultations.php"
+        class="sidebar-link <?= clinicalNavActive(['consultations.php']) ?>">
             <span class="nav-icon">✎</span>
             <span class="nav-text">Consultations</span>
-            <small>Soon</small>
-        </span>
+        </a>
 
-     
         <a href="/clinical/observations.php"
         class="sidebar-link <?= clinicalNavActive(['observations.php', 'record-observation.php']) ?>">
             <span class="nav-icon">♡</span>
