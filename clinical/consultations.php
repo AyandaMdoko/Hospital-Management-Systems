@@ -11,6 +11,7 @@
         <a class="cw-button cw-button-outline" href="/clinical/consultation-history.php">Consultation History</a>
     </div>
 
+    <!-- Summary stats for the current clinician's own consultations and clinic-wide workflow -->
     <section class="clinical-stats" aria-label="Consultation summary">
         <div class="clinical-stat"><span>My In-Progress</span><strong><?= (int) $stats['mine_in_progress'] ?></strong><small>Consultations you can continue</small></div>
         <div class="clinical-stat"><span>In Progress — Clinic</span><strong><?= (int) $stats['clinic_in_progress'] ?></strong><small>All clinicians currently attending patients</small></div>
@@ -18,6 +19,7 @@
         <div class="clinical-stat"><span>Completed by Me</span><strong><?= (int) $stats['my_completed'] ?></strong><small>All your completed consultation records</small></div>
     </section>
 
+    <!-- The following sections display the current clinician's own in-progress consultations, the oldest waiting patients, other clinicians' active consultations, and the current clinician's recent completed consultations. -->
     <section class="clinical-card cw-section" aria-labelledby="cw-mine-title">
         <div class="clinical-card-heading">
             <div><h2 id="cw-mine-title">My In-Progress Consultations</h2>
@@ -41,6 +43,7 @@
         </div>
     </section>
 
+    <!-- The following section displays the oldest waiting patients, including unresolved visits from prior dates. -->
     <section class="clinical-card cw-section" aria-labelledby="cw-waiting-title">
         <div class="clinical-card-heading">
             <div><h2 id="cw-waiting-title">Patients Waiting for Care</h2>
@@ -57,13 +60,14 @@
                     <td><?= cwEscape($visit['first_name'] . ' ' . $visit['last_name']) ?><span class="cw-subline">Patient #<?= (int) $visit['patient_id'] ?></span></td>
                     <td><?= cwEscape($visit['visit_type']) ?></td>
                     <td><?= cwDate($visit['check_in_at']) ?></td>
-                    <td><a class="cw-button cw-button-outline" href="/clinical/consultation.php?visit_id=<?= (int) $visit['visit_id'] ?>">Open Visit</a></td>
+                    <td><a class="cw-button cw-button-outline" href="/clinical/consultations.php?visit_id=<?= (int) $visit['visit_id'] ?>">Open Visit</a></td>
                 </tr><?php endforeach; ?>
                 </tbody>
             </table>
         </div>
     </section>
 
+    <!-- The following section displays other clinicians' active consultations, but only metadata is shown. Their in-progress notes are not displayed and cannot be edited here. -->
     <section class="clinical-card cw-section" aria-labelledby="cw-other-title">
         <div class="clinical-card-heading">
             <div><h2 id="cw-other-title">Other Clinicians' Active Consultations</h2>
@@ -87,6 +91,7 @@
         </div>
     </section>
 
+    <!-- The following section displays the current clinician's recent completed consultations. These records are read-only and can be viewed but not edited. -->
     <section class="clinical-card cw-section" aria-labelledby="cw-completed-title">
         <div class="clinical-card-heading">
             <div><h2 id="cw-completed-title">My Recent Completed Consultations</h2>
