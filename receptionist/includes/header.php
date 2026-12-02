@@ -32,9 +32,9 @@ $page_title = $page_title ?? 'Receptionist Dashboard';
 
     <header class="topbar">
 
-        <div class="receptionist-brand">
-            <div class="brand-icon">✚</div>
-            Hospital Management System
+        <div class="brand">
+            <span class="brand-icon">✚</span>
+            <span>Hospital Management System</span>
         </div>
 
         <div class="receptionist-user">
