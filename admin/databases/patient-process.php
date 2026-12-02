@@ -42,6 +42,7 @@ if ($search !== '') {
            OR last_name LIKE ?
            OR CONCAT(first_name, ' ', last_name) LIKE ?
            OR id_number LIKE ?
+           OR passport_number LIKE ?
     ";
 
     $searchValue = '%' . $search . '%';
