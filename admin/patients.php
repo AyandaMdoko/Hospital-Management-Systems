@@ -31,7 +31,7 @@
                     type="search"
                     name="search"
                     class="patient-search-input"
-                    placeholder="Search by full name, ID number or Passport number..."
+                    placeholder="Search by full name, ID number or passport number..."
                     value="<?= escapePatient($search) ?>"
                     maxlength="100"
                     aria-label="Search patients"
