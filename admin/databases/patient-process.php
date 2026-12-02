@@ -51,6 +51,7 @@ if ($search !== '') {
         $searchValue,
         $searchValue,
         $searchValue,
+        $searchValue,
         $searchValue
     ];
 }
