@@ -17,6 +17,7 @@ $page_title = $page_title ?? "Administrator Dashboard";
     <link rel="stylesheet" href="./assets/css/availability.css">
     <link rel="stylesheet" href="./assets/css/audit-logs.css">
     <link rel="stylesheet" href="./assets/css/profile.css">
+    <link rel="stylesheet" href="./assets/css/admin-unresolved-visits.css">
 </head>
 
 <body>
