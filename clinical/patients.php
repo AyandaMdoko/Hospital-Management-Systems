@@ -25,7 +25,7 @@
                     type="search"
                     name="search"
                     maxlength="80"
-                    placeholder="Search by name, passport number or ID number..."
+                    placeholder="e.g. Demo ClinicalTest or 12"
                     value="<?= pmH($search) ?>"
                 >
             </div>
