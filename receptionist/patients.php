@@ -59,7 +59,7 @@
                     type="search"
                     name="search"
                     class="patient-search-input"
-                    placeholder="Search by name or ID number..."
+                    placeholder="Search by name, passport number or ID number..."
                     value="<?= escapePatient($search) ?>"
                     maxlength="100"
                     aria-label="Search patients"
