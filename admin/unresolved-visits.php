@@ -1,8 +1,8 @@
 <?php
 /**
- * HMS — Administrator Unresolved Visits Review (phase 1: READ-ONLY).
+ * HMS — Administrator Unresolved Visits Review (phase 2: review links for Waiting visits).
  * Lists active Waiting/In Consultation visits from previous days.
- * NO updates, cancellation, deletion or clinical note access.
+ * This listing never updates visits; the separate resolution page handles verified outcomes.
  * Compatible with the existing PDO $pdo from config/dbconnect.php.
  */
 require_once __DIR__ . '/includes/admin-auth.php';
@@ -176,13 +176,13 @@ require_once __DIR__ . '/includes/header.php';
                 <h1>Unresolved Visits</h1>
                 <p>Review patients still marked Waiting or In Consultation. Visits from previous days require follow-up.</p>
             </div>
-            <span class="uv-readonly">Read-only review</span>
+            <span class="uv-readonly">Read-only list</span>
         </div>
 
         <div class="uv-notice" role="note">
             <strong>No visits are changed on this page.</strong>
             Do not cancel an active clinical consultation or classify a patient as having left without being seen without verified evidence.
-            An authorized resolution workflow with a reason and audit trail will be added after this review page is tested.
+            Eligible Waiting visits can be reviewed through a separate, secured resolution page. In-progress consultations cannot be administratively closed.
         </div>
 
         <div class="uv-stats" aria-label="Visit review summary">
@@ -224,11 +224,11 @@ require_once __DIR__ . '/includes/header.php';
                 <table class="uv-table">
                     <thead><tr>
                         <th>Visit</th><th>Patient</th><th>Checked in</th><th>Age</th>
-                        <th>Visit status</th><th>Active clinician</th><th>Review guidance</th>
+                        <th>Visit status</th><th>Active clinician</th><th>Review guidance</th><th>Action</th>
                     </tr></thead>
                     <tbody>
                     <?php if (!$visits): ?>
-                        <tr><td colspan="7" class="uv-empty">No active visits match these filters.</td></tr>
+                        <tr><td colspan="8" class="uv-empty">No active visits match these filters.</td></tr>
                     <?php else: ?>
                         <?php foreach ($visits as $visit): ?>
                             <?php
@@ -259,6 +259,13 @@ require_once __DIR__ . '/includes/header.php';
                                     <?php else: ?>
                                         <span class="uv-action-label">Confirm attendance outcome</span>
                                         <small>Do not assume the patient left</small>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <?php if (!$inConsultation): ?>
+                                        <a class="uv-secondary" href="resolve-visit.php?visit_id=<?= (int) $visit['visit_id'] ?>">Review outcome</a>
+                                    <?php else: ?>
+                                        <span class="uv-muted">Clinician-led review</span>
                                     <?php endif; ?>
                                 </td>
                             </tr>
