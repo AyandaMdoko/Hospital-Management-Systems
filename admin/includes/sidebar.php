@@ -41,6 +41,13 @@ $current_page = basename($_SERVER['PHP_SELF']);
             <span>▤</span> Consultations
         </a>
 
+
+        <a href="/admin/unresolved-visits.php">
+            <span>⚠</span>
+            <span>Unresolved Visits</span>
+        </a>
+
+
         <a href="audit_logs.php"
            class="<?php echo $current_page == 'audit_logs.php' ? 'active' : ''; ?>">
             <span>◉</span> Audit Logs
