@@ -72,7 +72,7 @@ if (!isset($_SESSION['uv_resolution_csrf']) || !is_string($_SESSION['uv_resoluti
 }
 
 $error = '';
-$success = isset($_GET['success']) && $_GET['success'] === '1';
+$success = false; // Success is granted only by a one-time server-side flash.
 $selectedOutcome = '';
 $reason = '';
 $evidence = '';
@@ -143,7 +143,13 @@ if ($method === 'POST') {
             vrAudit($pdo, (int) $userId, 'Resolved waiting visit as ' . $kind . ' with verified reason; resolution recorded', $visitId);
             $pdo->commit();
             $_SESSION['uv_resolution_csrf'] = bin2hex(random_bytes(32));
-            header('Location: resolve-visit.php?' . http_build_query(['visit_id' => $visitId, 'success' => 1]), true, 303);
+            // A one-time message is tied to the authenticated user and visit.
+            // URL query parameters must never assert that a database write succeeded.
+            $_SESSION['uv_resolution_flash'] = [
+                'visit_id' => $visitId,
+                'user_id' => (int) $userId,
+            ];
+            header('Location: resolve-visit.php?' . http_build_query(['visit_id' => $visitId]), true, 303);
             exit;
         } catch (DomainException $e) {
             if ($pdo->inTransaction()) { $pdo->rollBack(); }
@@ -187,6 +193,19 @@ try {
     error_log('HMS visit resolution detail lookup/audit failed: ' . $e->getMessage());
     http_response_code(503);
     exit('Unable to show the visit safely. Apply the database migration and verify audit logging.');
+}
+
+// Consume this notification once, only after a real committed resolution.
+// A manually supplied ?success=1 query parameter has no effect.
+if ($method === 'GET') {
+    $flash = $_SESSION['uv_resolution_flash'] ?? null;
+    unset($_SESSION['uv_resolution_flash']);
+    $success = is_array($flash)
+        && isset($flash['visit_id'], $flash['user_id'])
+        && (int) $flash['visit_id'] === $visitId
+        && (int) $flash['user_id'] === (int) $userId
+        && is_array($resolution)
+        && $resolution['final_status'] === $visit['visit_status'];
 }
 
 $eligible = $visit['visit_status'] === 'Waiting' && $linkedConsultations === 0 && !$resolution;
