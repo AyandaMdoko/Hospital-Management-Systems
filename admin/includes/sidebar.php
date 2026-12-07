@@ -3,6 +3,15 @@
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
 
+<?php
+$isUnresolvedVisitsActive = in_array(
+    basename($_SERVER['SCRIPT_NAME']),
+    ['unresolved-visits.php', 'resolve-visit.php'],
+    true
+);
+?>
+
+
 <aside class="sidebar">
 
     <div class="sidebar-heading">
@@ -42,9 +51,9 @@ $current_page = basename($_SERVER['PHP_SELF']);
         </a>
 
 
-        <a href="/admin/unresolved-visits.php">
-            <span>⚠</span>
-            <span>Unresolved Visits</span>
+        <a href="/admin/unresolved-visits.php"
+            class="<?php echo $current_page == 'unresolved-visits.php' ? 'active' : ''; ?>">
+            <span>⚠</span> Unresolved Visits
         </a>
 
 
