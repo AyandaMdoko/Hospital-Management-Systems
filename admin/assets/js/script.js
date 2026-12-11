@@ -35,5 +35,19 @@ if (roleSelect && staffGroup && staffSelect) {
     roleSelect.addEventListener('change', updateStaffOptions);
 }
 
+// JavaScript for handling form submission and disabling the submit button
+const addUserForm = document.getElementById('addUserForm');
+
+if (addUserForm) {
+    addUserForm.addEventListener('submit', function () {
+
+        const submitButton = this.querySelector('button[type="submit"]');
+
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = 'Creating Account...';
+        }
+    });
+}
 
 
