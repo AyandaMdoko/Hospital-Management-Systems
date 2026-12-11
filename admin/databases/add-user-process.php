@@ -4,11 +4,21 @@
 require_once __DIR__ . '/../includes/admin-auth.php';
 require_once __DIR__ . "/../../config/dbconnect.php";
 
-$error = '';
-$generated_credentials = $_SESSION['generated_credentials'] ?? null;
 
-// Remove the credentials from the session so they are displayed only once.
-unset($_SESSION['generated_credentials']);
+$error = '';
+$generated_credentials = null;
+
+// Only retrieve successful account credentials on a GET request.
+if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+
+    if (!empty($_SESSION['generated_credentials'])) {
+        $generated_credentials = $_SESSION['generated_credentials'];
+
+        // Credentials must only be displayed once.
+        unset($_SESSION['generated_credentials']);
+    }
+}
+
 
 // Retrieve existing doctors and nurses.
 $stmt = $pdo->prepare("
