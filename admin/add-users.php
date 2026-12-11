@@ -11,7 +11,7 @@
             <p>Create a new account for a receptionist, doctor or nurse.</p>
         </div>
 
-        <?php if ($error !== ''): ?>
+        <?php if ($error !== '' && !$generated_credentials): ?>
             <div class="form-message error-message">
                 <?php echo htmlspecialchars($error); ?>
             </div>
@@ -72,7 +72,7 @@
                     <h3>User Account Information</h3>
                 </div>
 
-                <form method="POST" action="">
+               <form method="POST" action="" id="addUserForm">
 
                     <input
                         type="hidden"
