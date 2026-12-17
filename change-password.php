@@ -105,8 +105,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $dashboards = [
                     'Administrator' => 'admin/dashboard.php',
                     'Receptionist' => 'receptionist/dashboard.php',
-                    'Doctor' => 'doctor/dashboard.php',
-                    'Nurse' => 'nurse/dashboard.php'
+                    'Doctor' => 'clinical/dashboard.php',
+                    'Nurse' => 'clinical/dashboard.php'
                 ];
 
                 $destination = $dashboards[$_SESSION['role']] ?? null;
