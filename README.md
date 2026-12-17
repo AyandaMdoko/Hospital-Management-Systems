@@ -1,20 +1,28 @@
-# Hospital Management System — Landing Page
+How to run the Hospital Management System  Project Using PHP and MySQL
 
-A responsive landing page concept built with HTML, CSS and JavaScript.
+1. Download the zip file
+2. Extract the file and copy hospital folder
+3. Paste inside root directory(for xampp xampp/htdocs, for wamp wamp/www, for lamp var/www/html)
+4. Open PhpMyAdmin (http://localhost/phpmyadmin)
+5. Create a database with name hospital_management
+6. Import hospital_management.sql file(given inside the zip package in SQL file folder)
+7. Run the script http://localhost/Hospital-Management-System (frontend)
 
-## Files
-- `index.html` — page structure and content
-- `style.css` — blue-and-white visual design and responsive layouts
-- `script.js` — mobile navigation menu and dynamic footer year
+***********Login Details***********
 
-## Run locally
-1. Place the `hospital_management_landing_page` folder inside your XAMPP `htdocs` directory.
-2. Start Apache from the XAMPP Control Panel.
-3. Open `http://localhost/hospital_management_landing_page/` in your browser.
+****Login Details for admin**** 
+Username: admin
+Password: admin@123
 
-The Login and Access System links currently point to `login.php`. That page will need to be created as the next step. The landing page itself does not authenticate users or access patient records.
+****Login Details for Doctor****
 
-## Notes
-- The hero image is loaded from Unsplash, so an internet connection is needed to display it.
-- Google Fonts is used for the DM Sans typeface; a system sans-serif fallback is included.
-- This is the public landing page only. It does not yet include login, dashboards, database connectivity or role-based access.
+Username: @drsmith
+Password: Smith@123
+
+****Login Details for Nurse****
+Username: @mjohnson
+Password: Johnson@123
+
+****Login Details for Administrator****
+Username: @manfredi
+Password: Manfredi@123
